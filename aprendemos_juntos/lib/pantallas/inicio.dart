@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'modulos.dart';
 
 class Inicio extends StatefulWidget {
   const Inicio({super.key});
@@ -9,17 +10,25 @@ class Inicio extends StatefulWidget {
 
 class _InicioState extends State<Inicio> {
   final TextEditingController _nombreController = TextEditingController();
-  String _mensaje = '';
 
-  void _ingresarNombre() {
-    setState(() {
-      if (_nombreController.text.isEmpty) {
-        _mensaje = 'Por favor, ingresa un nombre';
-      } else {
-        _mensaje = '¡Hola, ${_nombreController.text}! Bienvenido/a';
-        _nombreController.clear();
-      }
-    });
+  void _iniciarSesion() {
+    if (_nombreController.text.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Por favor, ingresa tu nombre'),
+          backgroundColor: Colors.red,
+        ),
+      );
+    } else {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => Modulos(
+            nombre: _nombreController.text,
+          ),
+        ),
+      );
+    }
   }
 
   @override
@@ -37,10 +46,29 @@ class _InicioState extends State<Inicio> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(
-                Icons.person,
-                size: 80,
-                color: Colors.blue,
+              // Imagen desde la carpeta lib
+              Container(
+                width: 300,
+                height: 300,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.grey.withOpacity(0.3),
+                      spreadRadius: 5,
+                      blurRadius: 10,
+                      offset: const Offset(0, 3),
+                    ),
+                  ],
+                ),
+                child: ClipOval(
+                  child: Image.asset(
+                    'lib/imagenes/logo.jpg', // Cambia por el nombre de tu imagen
+                    width: 150,
+                    height: 150,
+                    fit: BoxFit.cover,
+                  ),
+                ),
               ),
               const SizedBox(height: 20),
               const Text(
@@ -65,7 +93,7 @@ class _InicioState extends State<Inicio> {
               ),
               const SizedBox(height: 20),
               ElevatedButton(
-                onPressed: _ingresarNombre,
+                onPressed: _iniciarSesion,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.blue,
                   foregroundColor: Colors.white,
@@ -75,26 +103,10 @@ class _InicioState extends State<Inicio> {
                   ),
                 ),
                 child: const Text(
-                  'Ingresar Nombre',
+                  'Iniciar Sesión',
                   style: TextStyle(fontSize: 18),
                 ),
               ),
-              if (_mensaje.isNotEmpty)
-                Padding(
-                  padding: const EdgeInsets.only(top: 20),
-                  child: Container(
-                    padding: const EdgeInsets.all(15),
-                    decoration: BoxDecoration(
-                      color: Colors.blue.shade50,
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: Colors.blue.shade200),
-                    ),
-                    child: Text(
-                      _mensaje,
-                      style: const TextStyle(fontSize: 16),
-                    ),
-                  ),
-                ),
             ],
           ),
         ),
@@ -102,8 +114,7 @@ class _InicioState extends State<Inicio> {
     );
   }
 
-  @override
-  void dispose() {
+  @override  void dispose() {
     _nombreController.dispose();
     super.dispose();
   }
