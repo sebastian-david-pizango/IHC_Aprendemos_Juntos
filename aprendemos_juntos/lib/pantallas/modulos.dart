@@ -3,198 +3,171 @@ import 'package:aprendemos_juntos/matematicas/matematicas.dart';
 import 'package:aprendemos_juntos/comunicacion/comunicacion.dart';
 import 'package:aprendemos_juntos/lenguaje/lenguaje.dart';
 
-class Modulos extends StatefulWidget {
+class Modulos extends StatelessWidget {
   final String nombre;
   
   const Modulos({super.key, required this.nombre});
-
-  @override
-  State<Modulos> createState() => _ModulosState();
-}
-
-class _ModulosState extends State<Modulos> {
-  
-  // Lista de módulos con sus rutas
-  final List<Map<String, dynamic>> _modulos = [
-    {
-      'titulo': 'Matemáticas',
-      'descripcion': 'Aprende números y operaciones',
-      'color': Colors.blue,
-      'ruta': 'matematicas',
-      'imagen': 'lib/imagenes/matematicas.jpg',
-    },
-    {
-      'titulo': 'Lenguaje',
-      'descripcion': 'Mejora tu comunicación escrita',
-      'color': Colors.green,
-      'ruta': 'lenguaje',
-      'imagen': 'lib/imagenes/lenguaje.jpg',
-    },
-    {
-      'titulo': 'Comunicación',
-      'descripcion': 'Desarrolla habilidades verbales',
-      'color': Colors.orange,
-      'ruta': 'comunicacion',
-      'imagen': 'lib/imagenes/comunicacion.jpg',
-    },
-  ];
-
-  void _seleccionarModulo(Map<String, dynamic> modulo) {
-    // Navegar según el módulo seleccionado
-    switch (modulo['ruta']) {
-      case 'matematicas':
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => Matematicas(nombre: widget.nombre),
-          ),
-        );
-        break;
-      case 'lenguaje':
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => Lenguaje(nombre: widget.nombre),
-          ),
-        );
-        break;
-      case 'comunicacion':
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => Comunicacion(nombre: widget.nombre),
-          ),
-        );
-        break;
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Módulos'),
-        centerTitle: true,
         backgroundColor: Colors.blue,
         foregroundColor: Colors.white,
-        elevation: 0,
+        centerTitle: true,
       ),
-      body: Column(
-        children: [
-          // Mensaje de bienvenida
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 20),
-            color: Colors.blue.shade50,
-            child: Text(
-              '¡Hola, ${widget.nombre}!',
-              style: const TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                color: Colors.blue,
-              ),
-              textAlign: TextAlign.center,
-            ),
+      body: Padding(
+        padding: const EdgeInsets.all(20.0),
+        child: GridView.builder(
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2,
+            crossAxisSpacing: 20,
+            mainAxisSpacing: 20,
+            childAspectRatio: 0.9,
           ),
-          
-          // Grid de módulos
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.all(16.0),
-              child: GridView.count(
-                crossAxisCount: 2,
-                crossAxisSpacing: 16,
-                mainAxisSpacing: 16,
-                childAspectRatio: 0.9,
-                children: List.generate(_modulos.length, (index) {
-                  return _buildCuadradoModulo(_modulos[index]);
-                }),
-              ),
-            ),
-          ),
-        ],
+          itemCount: 3,
+          itemBuilder: (context, index) {
+            final modulos = [
+              {
+                'titulo': 'Matemáticas',
+                'descripcion': 'Aprende números y operaciones',
+                'color': Colors.blue,
+                'imagen': 'lib/imagenes/matematicas.jpg',
+                'ruta': 'matematicas',
+              },
+              {
+                'titulo': 'Lenguaje',
+                'descripcion': 'Desarrolla tu comunicación',
+                'color': Colors.green,
+                'imagen': 'lib/imagenes/lenguaje.jpg',
+                'ruta': 'lenguaje',
+              },
+              {
+                'titulo': 'Comunicación',
+                'descripcion': 'Expresa tus ideas y sentimientos',
+                'color': Colors.orange,
+                'imagen': 'lib/imagenes/comunicacion.jpg',
+                'ruta': 'comunicacion',
+              },
+            ];
+            
+            final modulo = modulos[index];
+            return _buildModuloCard(
+              context,
+              titulo: modulo['titulo'] as String,
+              descripcion: modulo['descripcion'] as String,
+              color: modulo['color'] as Color,
+              imagen: modulo['imagen'] as String,
+              ruta: modulo['ruta'] as String,
+              nombre: nombre,
+            );
+          },
+        ),
       ),
     );
   }
 
-  Widget _buildCuadradoModulo(Map<String, dynamic> modulo) {
+  Widget _buildModuloCard(
+    BuildContext context, {
+    required String titulo,
+    required String descripcion,
+    required Color color,
+    required String imagen,
+    required String ruta,
+    required String nombre,
+  }) {
     return GestureDetector(
-      onTap: () => _seleccionarModulo(modulo),
+      onTap: () {
+        switch (ruta) {
+          case 'matematicas':
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => Matematicas(nombre: nombre),
+              ),
+            );
+            break;
+          case 'lenguaje':
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => Lenguaje(nombre: nombre),
+              ),
+            );
+            break;
+          case 'comunicacion':
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => Comunicacion(nombre: nombre),
+              ),
+            );
+            break;
+        }
+      },
       child: Container(
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(15),
+          borderRadius: BorderRadius.circular(20),
           boxShadow: [
             BoxShadow(
-              color: Colors.grey.withOpacity(0.2),
+              color: Colors.grey.withOpacity(0.3),
               spreadRadius: 2,
-              blurRadius: 8,
-              offset: const Offset(0, 3),
+              blurRadius: 10,
+              offset: const Offset(0, 5),
             ),
           ],
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // Imagen del módulo
+            // Imagen en cuadrado con bordes redondeados
             Container(
-              width: 120,
-              height: 120,
-              margin: const EdgeInsets.only(top: 20),
+              width: 100,
+              height: 100,
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(15),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.grey.withOpacity(0.2),
-                    spreadRadius: 1,
-                    blurRadius: 4,
-                  ),
-                ],
+                color: color.withOpacity(0.1),
+                borderRadius: BorderRadius.circular(20),
               ),
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(15),
+                borderRadius: BorderRadius.circular(20),
                 child: Image.asset(
-                  modulo['imagen'],
-                  width: 120,
-                  height: 120,
+                  imagen,
+                  width: 100,
+                  height: 100,
                   fit: BoxFit.cover,
                   errorBuilder: (context, error, stackTrace) {
                     return Container(
-                      color: modulo['color'].withOpacity(0.2),
+                      color: color.withOpacity(0.2),
                       child: Icon(
                         Icons.image_not_supported,
-                        size: 50,
-                        color: modulo['color'],
+                        size: 40,
+                        color: color,
                       ),
                     );
                   },
                 ),
               ),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 12),
             Text(
-              modulo['titulo'],
+              titulo,
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
-                color: modulo['color'],
+                color: color,
               ),
             ),
-            const SizedBox(height: 8),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              child: Text(
-                modulo['descripcion'],
-                style: const TextStyle(
-                  fontSize: 12,
-                  color: Colors.grey,
-                ),
-                textAlign: TextAlign.center,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
+            const SizedBox(height: 4),
+            Text(
+              descripcion,
+              style: const TextStyle(
+                fontSize: 12,
+                color: Colors.grey,
               ),
+              textAlign: TextAlign.center,
             ),
-            const SizedBox(height: 20),
           ],
         ),
       ),

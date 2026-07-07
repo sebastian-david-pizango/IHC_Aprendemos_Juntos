@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:aprendemos_juntos/widgets/diseno.dart';  
 
 class Bucofacial extends StatelessWidget {
   final String nombre;
@@ -7,48 +8,48 @@ class Bucofacial extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Bucofacial'),
-        backgroundColor: Colors.blue,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Icon(
-              Icons.face,
-              size: 100,
-              color: Colors.blue,
-            ),
-            const SizedBox(height: 20),
-            Text(
-              '¡Hola, $nombre!',
-              style: const TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            const SizedBox(height: 10),
-            const Text(
-              'Módulo Bucofacial',
-              style: TextStyle(fontSize: 18),
-            ),
-            const SizedBox(height: 30),
-            ElevatedButton(
-              onPressed: () {
-                Navigator.pop(context);
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.blue,
-                foregroundColor: Colors.white,
-              ),
-              child: const Text('Regresar'),
-            ),
-          ],
-        ),
-      ),
+    return DisenoWidget(  
+      titulo: 'Bucofacial',
+      nombreUsuario: nombre,
+      colorTema: Colors.blue,
+      imagenesIniciales: [
+        {
+          'id': 1,
+          'titulo': 'Labios',
+          'imagen': 'lib/imagenes/labios.jpg',
+          'icono': Icons.face,
+          'color': Colors.pink,
+          'esLocal': false,
+          'rutaArchivo': null,
+        },
+        {
+          'id': 2,
+          'titulo': 'Dientes',
+          'imagen': 'lib/imagenes/dientes.jpg',
+          'icono': Icons.face,
+          'color': const Color.fromARGB(255, 107, 243, 17),
+          'esLocal': false,
+          'rutaArchivo': null,
+        },
+        {
+          'id': 3,
+          'titulo': 'Lengua',
+          'imagen': 'lib/imagenes/lengua.jpg',
+          'icono': Icons.face,
+          'color': Colors.red,
+          'esLocal': false,
+          'rutaArchivo': null,
+        },
+        {
+          'id': 4,
+          'titulo': 'Mejillas',
+          'imagen': 'lib/imagenes/mejillas.jpg',
+          'icono': Icons.face,
+          'color': Colors.orange,
+          'esLocal': false,
+          'rutaArchivo': null,
+        },
+      ],
     );
   }
 }

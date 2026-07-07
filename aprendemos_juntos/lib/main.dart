@@ -3,6 +3,8 @@ import 'pantallas/inicio.dart';  // Importa tu pantalla inicio
 
 void main() {
   runApp(const MyApp());
+    WidgetsApp.debugAllowBannerOverride = false;  
+
 }
 
 class MyApp extends StatelessWidget {

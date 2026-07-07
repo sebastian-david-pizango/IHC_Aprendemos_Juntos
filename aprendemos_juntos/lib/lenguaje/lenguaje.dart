@@ -13,7 +13,7 @@ class Lenguaje extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Lenguaje'),
         centerTitle: true,
-        backgroundColor: Colors.green,
+        backgroundColor: Colors.blue,
         foregroundColor: Colors.white,
       ),
       body: Column(
@@ -34,15 +34,17 @@ class Lenguaje extends StatelessWidget {
             ),
           ),
           
-          // Grid de dos cuadrados grandes
+          // Grid de dos cuadrados grandes 
           Expanded(
-            child: Padding(
+            child: SingleChildScrollView( 
               padding: const EdgeInsets.all(20.0),
               child: GridView.count(
-                crossAxisCount: 2,  // 2 columnas
+                shrinkWrap: true, 
+                physics: const NeverScrollableScrollPhysics(), 
+                crossAxisCount: 2,
                 crossAxisSpacing: 20,
                 mainAxisSpacing: 20,
-                childAspectRatio: 0.8,  // Hace los cuadrados un poco más altos
+                childAspectRatio: 0.8,
                 children: [
                   _buildCuadrado(
                     context,
@@ -79,7 +81,6 @@ class Lenguaje extends StatelessWidget {
   }) {
     return GestureDetector(
       onTap: () {
-        // Navegar según la ruta
         if (ruta == 'bucofacial') {
           Navigator.push(
             context,
@@ -112,7 +113,6 @@ class Lenguaje extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // Cuadrado para la imagen
             Container(
               width: 150,
               height: 150,
@@ -128,7 +128,6 @@ class Lenguaje extends StatelessWidget {
                   height: 150,
                   fit: BoxFit.cover,
                   errorBuilder: (context, error, stackTrace) {
-                    // Si no encuentra la imagen, muestra un icono
                     return Container(
                       color: color.withOpacity(0.2),
                       child: Icon(
@@ -142,7 +141,6 @@ class Lenguaje extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 20),
-            // Nombre debajo
             Text(
               titulo,
               style: TextStyle(
